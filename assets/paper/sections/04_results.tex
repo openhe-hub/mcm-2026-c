@@ -1,0 +1,252 @@
+\section{Results}
+
+This section presents empirical findings organized around our five research questions.
+
+\subsection{Q1: Fan Vote Estimation}
+
+\subsubsection{Model Performance}
+
+\begin{table}[htbp]
+\centering
+\caption{Model Validation Metrics}
+\label{tab:performance}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} & \textbf{Baseline} \\
+\midrule
+Elimination accuracy & 52.27\% & $\sim$8\% \\
+Bottom-2 hit rate & 79.92\% & $\sim$17\% \\
+Mean absolute error & 0.15 & -- \\
+Eliminations analyzed & 264 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 52.3\% elimination accuracy exceeds the random baseline by 6.5$\times$, demonstrating that elimination patterns contain substantial information about fan preferences. The bottom-2 hit rate of 79.9\% indicates that in 4 out of 5 cases, the actual eliminated contestant was among our model's two lowest-ranked contestants.
+
+\textbf{Sources of Prediction Error:} The remaining 47.7\% of mispredictions arise from: (1) unobserved shocks (viral moments, scandals); (2) strategic voting by coordinated fan groups; (3) occasional producer discretion; (4) model misspecification.
+
+\subsubsection{Judge-Fan Divergence}
+
+We define the \textit{controversy index} as $\Delta_{i,s,t} = R^J_{i,s,t} - R^F_{i,s,t}$, where positive values indicate fan favorites (fans rank higher than judges). Figure~\ref{fig:controversy} shows substantial disagreement (SD = 1.86).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{controversy_distribution.png}
+\caption{Controversy index distribution. Mean = 0, SD = 1.86. 36.4\% of cases have positive controversy (fan favorites).}
+\label{fig:controversy}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Most Controversial Cases (Fans $\gg$ Judges)}
+\label{tab:controversial_cases}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Contestant} & \textbf{S} & \textbf{Wk} & \textbf{$R^J$} & \textbf{$R^F$} & \textbf{$\Delta$} \\
+\midrule
+Iman Shumpert & 30 & 1 & 14 & 2 & +12 \\
+Bobby Bones & 27 & 4 & 9 & 2 & +7 \\
+Melissa Rycroft & 15 & 1 & 9 & 1 & +8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2: System Comparison}
+
+\subsubsection{Theoretical Differences}
+
+The rank system converts scores to ordinal positions, treating all rank differences equally. The percent system preserves cardinal information, amplifying the influence of extreme preferences.
+
+\begin{table}[htbp]
+\centering
+\caption{Scoring System Comparison}
+\label{tab:system_comp}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{System} & \textbf{Accuracy} & \textbf{Bottom-2} & \textbf{Agreement} \\
+\midrule
+Rank (S1--2) & 44.12\% & 76.5\% & \multirow{2}{*}{92.16\%} \\
+Percent (S3--27) & 44.77\% & 80.2\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Empirical Findings}
+
+The systems agree 92\% of the time but diverge in close races. The percent system saved 8\% more fan favorites by preserving cardinal vote magnitudes. Disagreement occurs when contestants have extreme fan support but mediocre judge scores.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{system_comparison_season_3.png}
+\caption{System comparison for Season 3. Both systems perform similarly overall but diverge in specific weeks where fan-judge preferences conflict.}
+\label{fig:system_comp}
+\end{figure}
+
+\subsection{Q3: Controversial Contestants}
+
+We conduct counterfactual analysis by simulating what would have happened under alternative scoring systems.
+
+\subsubsection{Methodology}
+
+For each controversial contestant: (1) estimate fan vote shares using our model; (2) recompute combined scores under the alternative system; (3) simulate the elimination sequence; (4) record final placement.
+
+\subsubsection{Results}
+
+\begin{table}[htbp]
+\centering
+\caption{Counterfactual Analysis: Placement Under Alternative System}
+\label{tab:counterfactual}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+\textbf{Contestant} & \textbf{S} & \textbf{Actual} & \textbf{Counter.} & \textbf{$\Delta$} & \textbf{Type} \\
+\midrule
+Bobby Bones & 27 & 1st & 5th & $-4$ & Fan Fav. \\
+Bristol Palin & 11 & 3rd & 6th & $-3$ & Fan Fav. \\
+Bristol Palin & 15 & 9th & 12th & $-3$ & Judge Fav. \\
+Jerry Rice & 2 & 2nd & 4th & $-2$ & Fan Fav. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{controversial_Bobby_Bones_S27.png}
+\caption{Bobby Bones (S27): Despite consistently low judge rankings (avg 7.0), his fan ranking averaged 2.9, enabling his controversial victory.}
+\label{fig:bobby}
+\end{figure}
+
+\subsubsection{Case Study: Bobby Bones}
+
+Bobby Bones represents the most extreme judge-fan divergence in DWTS history. His victory required the multiplicative amplification of vote shares in the percent system. Under rank aggregation, his poor technique (bottom quartile) would have eliminated him by week 5, as his 8th-place judge ranking combined with 3rd-place fan ranking would have yielded insufficient combined rank.
+
+\textbf{Week-by-Week Trajectory:} In weeks 1--3, Bobby ranked 8th--10th by judges but 2nd--3rd by fans. The percent system's weighted average kept him safely above elimination. By the finals, despite finishing last among finalists in judge scores, his dominant fan support (estimated 35\% vote share vs. 25\% for runner-up) secured victory.
+
+\subsection{Q4: Attribute Effects}
+
+We examine how contestant attributes affect both judge scores and fan votes.
+
+\subsubsection{Partner Effects}
+
+\begin{table}[htbp]
+\centering
+\caption{Top Partners by Performance Metrics}
+\label{tab:partners}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Partner} & \textbf{$\bar{J}$} & \textbf{$\bar{p}$} & \textbf{$n$} & \textbf{Type} \\
+\midrule
+Derek Hough & 28.86 & 0.212 & 17 & Star \\
+Val Chmerkovskiy & 30.08 & 0.162 & 19 & Star \\
+Witney Carson & 29.02 & 0.143 & 14 & Star \\
+Allison Holker & 30.61 & 0.114 & 4 & Technical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Regression reveals partner effects on judge scores ($\beta = 0.022$, $p < 0.001$) but not on fan votes ($\beta \approx 0$, n.s.) \cite{bradley1952rank}. \textbf{Interpretation:} Partners improve technique; fans vote for celebrities, not partners.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{partner_effects_detailed.png}
+\caption{Partner effects. ``Star partners'' (Derek Hough, Val Chmerkovskiy) excel at both judge scores and fan support; others specialize.}
+\label{fig:partners}
+\end{figure}
+
+\subsubsection{Age Effects}
+
+Age strongly predicts both metrics: judge scores ($r = -0.302$, $p < 0.0001$), fan support ($r = -0.352$, $p < 0.0001$). Optimal age: 25--35 years. The steeper fan decline ($r = -0.35$ vs $-0.30$) suggests audience preference for youth beyond physical limitations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{age_effects_detailed.png}
+\caption{Age effects. Both judge scores and fan support decline with age; the steeper fan decline suggests audience preference for youth.}
+\label{fig:age}
+\end{figure}
+
+\subsubsection{Industry Effects}
+
+\begin{table}[htbp]
+\centering
+\caption{Performance by Celebrity Industry}
+\label{tab:industry}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Industry} & \textbf{$\bar{J}$} & \textbf{$\bar{p}$} & \textbf{Placement} & \textbf{$n$} \\
+\midrule
+Social Media & 32.49 & 0.114 & 5.00 & 8 \\
+Athlete & 26.24 & 0.132 & 4.75 & 95 \\
+Actor/Actress & 26.08 & 0.131 & 5.35 & 128 \\
+Singer/Rapper & 25.78 & 0.131 & 5.31 & 61 \\
+Model & 23.61 & 0.079 & 7.07 & 17 \\
+Comedian & 24.58 & 0.050 & 6.41 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Athletes and actors perform best; models and comedians struggle. Athletes benefit from physical conditioning and competitive mindset; actors from performance experience and existing fan bases. Social media influencers show high technical scores but moderate fan engagement---their young, digitally-native audiences may not vote via traditional channels.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{industry_effects.png}
+\caption{Industry effects visualization. Athletes and actors dominate both metrics; models and comedians consistently underperform.}
+\label{fig:industry}
+\end{figure}
+
+\subsection{Q5: Proposed New System}
+
+Based on our analysis, we propose a \textbf{Dynamic-Weight Hybrid System} designed to balance technical merit and fan engagement.
+
+\subsubsection{Design Principles}
+
+Three principles guide our design: (1) \textit{Stage-appropriate weighting}: early rounds emphasize technique; finals emphasize fan connection; (2) \textit{Minimum competence}: no contestant should win purely on popularity; (3) \textit{Transparency}: weights publicly announced each week.
+
+\subsubsection{System Specification}
+
+\begin{table}[htbp]
+\centering
+\caption{Proposed Dynamic Weight Schedule}
+\label{tab:dynamic}
+\begin{tabular}{@{}lccp{4.5cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{$w_J$} & \textbf{$w_F$} & \textbf{Rationale} \\
+\midrule
+Early (8+) & 60\% & 40\% & Establish technical standards \\
+Middle (5--7) & 50\% & 50\% & Balanced competition \\
+Semi (3--4) & 40\% & 60\% & Reward fan engagement \\
+Finals (2) & 30\% & 70\% & Fans decide winner \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Additional features: (1) \textbf{Technical floor}: contestants below 25th percentile in $J$ face penalty; (2) \textbf{Popularity ceiling}: extreme fan support ($>$75th pct) requires minimum technique ($>$30th pct).
+
+\subsubsection{Validation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{new_system_season_5.png}
+\caption{New system validation (Season 5). Agreement rates, dynamic weights, and controversy reduction across weeks.}
+\label{fig:newsystem}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{New System Performance}
+\label{tab:newsystem_perf}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} & \textbf{Interpretation} \\
+\midrule
+Historical agreement & 91.28\% & High consistency \\
+Controversy reduction & 69.5\% & Major improvement \\
+Range (by season) & 65--72\% & Consistent effect \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Impact on Controversies:} Under the new system, Bobby Bones would place 3rd (vs 1st); Bristol Palin would place 5th (vs 3rd). The technical floor prevents purely popularity-driven victories while the dynamic weights respect fan investment in later rounds.
+
+\subsubsection{Theoretical Justification}
+
+The dynamic weight schedule is grounded in mechanism design theory. Early-stage emphasis on judges serves as a \textit{screening mechanism}, ensuring contestants develop minimum competence before fan investment becomes decisive. Late-stage emphasis on fans serves as a \textit{revelation mechanism}, allowing the audience's true preferences to determine the winner among qualified finalists. The technical floor and popularity ceiling implement bounded rationality constraints, preventing extreme outcomes that would undermine the show's credibility.

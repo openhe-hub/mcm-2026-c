@@ -1,0 +1,97 @@
+\section{Model Development}
+
+This section develops our mechanism-consistent inference framework, including the latent support model, vote share transformation, scoring system specifications, and estimation procedure.
+
+\subsection{Latent Support Model}
+
+Let $u_{i,s,t}$ denote the latent popularity of contestant $i$ in season $s$, week $t$:
+\begin{equation}
+u_{i,s,t} = \underbrace{\alpha_i}_{\text{celebrity}} + \underbrace{\beta_{\text{partner}(i)}}_{\text{partner}} + \underbrace{\mathbf{x}_i'\boldsymbol{\theta}}_{\text{attributes}} + \underbrace{\delta z_{i,s,t}}_{\text{performance}} + \underbrace{g_{i,s,t}}_{\text{trajectory}}
+\label{eq:latent}
+\end{equation}
+where $z_{i,s,t} = (J_{i,s,t} - \bar{J}_{s,t})/\sigma_{s,t}$ is the standardized judge score, and $g_{i,s,t}$ captures smooth week-to-week evolution.
+
+\textbf{Component Interpretation:}
+\begin{itemize}
+\item $\alpha_i \in \mathbb{R}$: Baseline celebrity recognition, capturing pre-existing fame
+\item $\beta_{\text{partner}(i)} \in \mathbb{R}$: Professional partner quality effect
+\item $\mathbf{x}_i$: Observable attributes (age, industry)
+\item $\delta \in \mathbb{R}^+$: Performance-to-popularity conversion rate
+\item $g_{i,s,t} \in \mathbb{R}$: Time-varying trajectory capturing momentum
+\end{itemize}
+
+\subsection{Vote Share Transformation}
+
+Fan vote shares follow a softmax specification \cite{mcfadden1973conditional}:
+\begin{equation}
+p_{i,s,t} = \frac{\exp(\tau \cdot u_{i,s,t})}{\sum_{j \in \mathcal{A}_{s,t}} \exp(\tau \cdot u_{j,s,t})}
+\label{eq:softmax}
+\end{equation}
+where $\tau > 0$ controls vote concentration. This arises from random utility maximization: voters choose the contestant maximizing $u_i + \epsilon_i$ where $\epsilon_i \sim \text{Gumbel}(0, 1/\tau)$.
+
+\textbf{Properties:} (1) Normalization: $\sum_i p_i = 1$; (2) Monotonicity: $\partial p_i/\partial u_i > 0$; (3) Marginal effect: $\partial p_i/\partial u_i = \tau \cdot p_i (1 - p_i)$; (4) Cross-effect: $\partial p_i/\partial u_j = -\tau \cdot p_i \cdot p_j$ for $j \neq i$.
+
+\textbf{Temperature Interpretation:} As $\tau \to \infty$, votes concentrate on the highest $u_i$ (winner-take-all); as $\tau \to 0$, votes spread uniformly (random voting). The estimated $\tau = 1.0$ implies moderate heterogeneity---fans have clear favorites but don't vote monolithically.
+
+\subsection{Scoring System Specifications}
+
+DWTS has employed three distinct scoring systems, each with different mathematical properties and implications for the skill-popularity tradeoff.
+
+\textbf{Percent System (S3--27):} Combined score is a weighted average:
+\begin{equation}
+C_{i,s,t} = w \cdot q_{i,s,t} + (1-w) \cdot p_{i,s,t}
+\end{equation}
+where $q_{i,s,t} = J_{i,s,t}/\sum_j J_{j,s,t}$ is the judge share and $w \approx 0.5$. This system preserves cardinal information: a contestant with 30\% vote share benefits more than one with 20\%, proportional to the difference.
+
+\textbf{Rank System (S1--2):} Combined rank sums ordinal positions:
+\begin{equation}
+R_{i,s,t} = R^J_{i,s,t} + R^F_{i,s,t}
+\end{equation}
+with ties broken by mid-ranks. This system treats all rank differences equally: the gap between 1st and 2nd counts the same as between 5th and 6th, regardless of underlying score magnitudes.
+
+\textbf{Bottom-2 System (S28+):} Two lowest $C_i$ face elimination; judges save one with probability $\sigma(\kappa_J(J_i - J_j))$. This two-stage process gives judges veto power over the final decision, reducing purely popularity-driven outcomes.
+
+\subsection{Elimination Likelihood}
+
+Using a Plackett-Luce formulation \cite{plackett1975analysis,luce1959individual}:
+\begin{equation}
+\mathcal{L}(e_{s,t} | \{C_i\}) = \prod_{j \neq e_{s,t}} \sigma\big(\kappa (C_{j,s,t} - C_{e_{s,t},s,t})\big)
+\label{eq:likelihood}
+\end{equation}
+where $\sigma(x) = 1/(1+e^{-x})$ and $\kappa > 0$ controls determinism. The log-likelihood is:
+\begin{equation}
+\ell(e_{s,t}) = -\sum_{j \neq e_{s,t}} \log(1 + \exp(-\kappa(C_j - C_e)))
+\end{equation}
+
+\textbf{Intuition:} The likelihood equals the product of probabilities that each survivor has higher score than the eliminated contestant. When $\kappa \to \infty$, elimination is deterministic; when $\kappa \to 0$, elimination is random.
+
+\subsection{Regularization and Estimation}
+
+We impose smoothness via second-order difference penalty:
+\begin{equation}
+\mathcal{R}_{\text{smooth}} = \lambda \sum_{i,s} \sum_{t \geq 3} (g_{i,s,t} - 2g_{i,s,t-1} + g_{i,s,t-2})^2
+\end{equation}
+This penalizes acceleration (changes in the rate of change), allowing linear trends while discouraging erratic fluctuations. The penalty is equivalent to assuming $g_{i,s,t}$ follows an integrated random walk.
+
+The full objective combines log-likelihood and regularization:
+\begin{equation}
+\max_{\Theta} \underbrace{\sum_{s,t} \log \mathcal{L}(e_{s,t})}_{\text{data fit}} - \underbrace{\mathcal{R}_{\text{smooth}}}_{\text{smoothness}} - \underbrace{\rho \|\Theta\|_2^2}_{\text{shrinkage}}
+\end{equation}
+where $\Theta = \{\alpha_i, \beta_p, \boldsymbol{\theta}, \delta, \tau, \kappa, g_{i,s,t}\}$.
+
+\textbf{Optimization Procedure:}
+\begin{enumerate}
+\item \textbf{Initialization}: Set $\alpha_i$ proportional to average survival weeks; set $\delta$ from regression of survival on judge scores
+\item \textbf{Optimization}: L-BFGS-B with box constraints ($\tau, \delta, \kappa > 0$)
+\item \textbf{Multiple Restarts}: 10 random restarts to avoid local optima
+\item \textbf{Convergence}: Verify gradient norm $\|\nabla \ell\| < 10^{-6}$
+\end{enumerate}
+
+\textbf{Uncertainty Quantification:} Bootstrap resampling \cite{efron1979bootstrap} with block bootstrap (resampling seasons) to preserve within-season dependence. 95\% confidence intervals computed from 1000 bootstrap samples.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{season_1_summary.png}
+\caption{Season 1 analysis: (a) Top contestants by judge score, (b) Elimination timeline, (c) Finalist progression, (d) Industry distribution.}
+\label{fig:season1}
+\end{figure}

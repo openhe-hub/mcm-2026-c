@@ -1,0 +1,307 @@
+season,week,actual_eliminated,actual_id,rank_eliminated,rank_match,percent_eliminated,percent_match,systems_agree
+1,2,Trista Sutter,5,Evander Holyfield,False,Evander Holyfield,False,True
+1,3,Evander Holyfield,2,Evander Holyfield,True,Evander Holyfield,True,True
+1,4,Rachel Hunter,3,Joey McIntyre,False,Joey McIntyre,False,True
+1,6,Joey McIntyre,4,John O'Hurley,False,John O'Hurley,False,True
+1,7,John O'Hurley,0,,False,,False,True
+2,1,Kenny Mayne,15,Master P,False,Kenny Mayne,True,False
+2,2,Tatum O'Neal,6,Tatum O'Neal,True,Tatum O'Neal,True,True
+2,3,Giselle Fernandez,12,Master P,False,Master P,False,True
+2,4,Master P,13,Master P,True,Master P,True,True
+2,5,Tia Carrere,7,Tia Carrere,True,Tia Carrere,True,True
+2,6,George Hamilton,8,George Hamilton,True,George Hamilton,True,True
+2,7,Lisa Rinna,9,Jerry Rice,False,Jerry Rice,False,True
+2,9,Stacy Keibler,10,,False,,False,True
+3,1,Tucker Carlson,26,Tucker Carlson,True,Tucker Carlson,True,True
+3,2,Shanna Moakler,22,Jerry Springer,False,Jerry Springer,False,True
+3,3,Harry Hamlin,16,Jerry Springer,False,Jerry Springer,False,True
+3,4,Vivica A. Fox,17,Sara Evans,False,Sara Evans,False,True
+3,5,Willa Ford,23,Jerry Springer,False,Jerry Springer,False,True
+3,6,Sara Evans,24,Jerry Springer,False,Jerry Springer,False,True
+3,7,Jerry Springer,25,Jerry Springer,True,Jerry Springer,True,True
+3,8,Monique Coleman,18,Monique Coleman,True,Monique Coleman,True,True
+3,10,Joey Lawrence,19,Mario Lopez,False,Mario Lopez,False,True
+3,11,Mario Lopez,20,,False,,False,True
+4,2,Paulina Porizkova,33,Shandi Finnessey,False,Clyde Drexler,False,False
+4,3,Shandi Finnessey,32,Clyde Drexler,False,Clyde Drexler,False,True
+4,4,Leeza Gibbons,37,Clyde Drexler,False,Clyde Drexler,False,True
+4,5,Clyde Drexler,29,Clyde Drexler,True,Clyde Drexler,True,True
+4,6,Heather Mills,34,John Ratzenberger,False,John Ratzenberger,False,True
+4,7,John Ratzenberger,27,John Ratzenberger,True,Billy Ray Cyrus,False,False
+4,8,Billy Ray Cyrus,35,Billy Ray Cyrus,True,Billy Ray Cyrus,True,True
+4,9,Ian Ziering,28,Ian Ziering,True,Ian Ziering,True,True
+4,11,Laila Ali,30,,False,,False,True
+5,1,Josie Maran,43,Josie Maran,True,Josie Maran,True,True
+5,2,Albert Reed,44,Wayne Newton,False,Wayne Newton,False,True
+5,3,Wayne Newton,47,Wayne Newton,True,Wayne Newton,True,True
+5,4,Floyd Mayweather Jr. ,42,Mark Cuban,False,Mark Cuban,False,True
+5,5,Mark Cuban,49,Mark Cuban,True,Mark Cuban,True,True
+5,6,Sabrina Bryan,40,Jane Seymour,False,Jane Seymour,False,True
+5,7,Jane Seymour,39,Jane Seymour,True,Jane Seymour,True,True
+5,8,Cameron Mathison,38,Marie Osmond,False,Marie Osmond,False,True
+5,9,Jennie Garth,41,Marie Osmond,False,Marie Osmond,False,True
+5,11,Helio Castroneves,45,,False,,False,True
+6,2,Monica Seles,58,Monica Seles,True,Monica Seles,True,True
+6,3,Steve Guttenberg,51,Adam Carolla,False,Adam Carolla,False,True
+6,4,Adam Carolla,60,Adam Carolla,True,Adam Carolla,True,True
+6,5,Priscilla Presley,52,Priscilla Presley,True,Priscilla Presley,True,True
+6,6,Marlee Matlin,53,Marlee Matlin,True,Marlee Matlin,True,True
+6,7,Shannon Elizabeth,54,Mario,False,Mario,False,True
+6,8,Mario,61,Marissa Jaret Winokur,False,Marissa Jaret Winokur,False,True
+6,9,Marissa Jaret Winokur,55,Marissa Jaret Winokur,True,Marissa Jaret Winokur,True,True
+6,11,Cristian de la Fuente,50,,False,,False,True
+7,1,Ted McGinley,62,Jeffrey Ross,False,Jeffrey Ross,False,True
+7,2,Kim Kardashian,72,Cloris Leachman,False,Rocco DiSpirito,False,False
+7,3,Misty May-Treanor,66,Cloris Leachman,False,Cloris Leachman,False,True
+7,4,Rocco DiSpirito,73,Rocco DiSpirito,True,Rocco DiSpirito,True,True
+7,5,Toni Braxton,70,Cloris Leachman,False,Cloris Leachman,False,True
+7,6,Cloris Leachman,63,Cloris Leachman,True,Cloris Leachman,True,True
+7,7,Susan Lucci,64,Susan Lucci,True,Susan Lucci,True,True
+7,8,Maurice Greene,67,Maurice Greene,True,Maurice Greene,True,True
+7,9,Cody Linley,65,Cody Linley,True,Cody Linley,True,True
+7,11,Warren Sapp,68,,False,,False,True
+8,2,Belinda Carlisle,82,Steve Wozniak,False,Steve-O,False,False
+8,3,Denise Richards,76,Steve Wozniak,False,Steve Wozniak,False,True
+8,4,Steve Wozniak,81,Steve Wozniak,True,Steve Wozniak,True,True
+8,5,David Alan Grier,77,Steve-O,False,Steve-O,False,True
+8,6,Steve-O,85,Steve-O,True,Steve-O,True,True
+8,7,Lawrence Taylor,78,Lawrence Taylor,True,Lawrence Taylor,True,True
+8,8,Chuck Wicks,83,Chuck Wicks,True,Melissa Rycroft,False,False
+8,9,Lil' Kim,84,Ty Murray,False,Ty Murray,False,True
+8,10,Ty Murray,79,Ty Murray,True,Ty Murray,True,True
+8,12,Gilles Marini,75,,False,,False,True
+9,1,Ashley Hamiliton,88,Macy Gray,False,Macy Gray,False,True
+9,2,Kathy Ireland,97,Kathy Ireland,True,Kathy Ireland,True,True
+9,3,Debi Mazar,89,Tom DeLay,False,Tom DeLay,False,True
+9,4,Chuck Liddell,92,Louie Vito,False,Louie Vito,False,True
+9,5,Natalie Coughlin,93,Natalie Coughlin,True,Natalie Coughlin,True,True
+9,6,Melissa Joan Hart,90,Michael Irvin,False,Michael Irvin,False,True
+9,7,Mark Dacascos,91,Mark Dacascos,True,Mark Dacascos,True,True
+9,8,Aaron Carter,100,Aaron Carter,True,Aaron Carter,True,True
+9,9,Joanna Krupa,96,Kelly Osbourne,False,Kelly Osbourne,False,True
+9,11,Mya,101,,False,,False,True
+10,2,Shannen Doherty,105,Buzz Aldrin,False,Buzz Aldrin,False,True
+10,3,Buzz Aldrin,107,Buzz Aldrin,True,Buzz Aldrin,True,True
+10,4,Aiden Turner,104,Kate Gosselin,False,Kate Gosselin,False,True
+10,5,Kate Gosselin,113,Kate Gosselin,True,Kate Gosselin,True,True
+10,6,Jake Pavelka,114,Jake Pavelka,True,Jake Pavelka,True,True
+10,7,Pamela Anderson,110,Niecy Nash,False,Pamela Anderson,True,False
+10,8,Niecy Nash,106,Niecy Nash,True,Niecy Nash,True,True
+10,9,Chad Ochocinco,108,Chad Ochocinco,True,Chad Ochocinco,True,True
+10,11,Evan Lysacek,109,,False,,False,True
+11,1,David Hasselhoff,115,David Hasselhoff,True,David Hasselhoff,True,True
+11,2,Michael Bolton,122,Michael Bolton,True,Michael Bolton,True,True
+11,3,Margaret Cho,121,Margaret Cho,True,Margaret Cho,True,True
+11,4,The Situation,124,The Situation,True,The Situation,True,True
+11,5,Florence Henderson,116,Florence Henderson,True,Florence Henderson,True,True
+11,6,Audrina Patridge,125,Kurt Warner,False,Kurt Warner,False,True
+11,7,Rick Fox,119,Bristol Palin,False,Bristol Palin,False,True
+11,8,Kurt Warner,120,Bristol Palin,False,Bristol Palin,False,True
+11,9,Brandy,123,Bristol Palin,False,Bristol Palin,False,True
+11,11,Kyle Massey,117,,False,,False,True
+12,2,Mike Catherwood,134,Mike Catherwood,True,Mike Catherwood,True,True
+12,3,Wendy Williams,136,Wendy Williams,True,Wendy Williams,True,True
+12,4,Sugar Ray Leonard,131,Sugar Ray Leonard,True,Kendra Wilkinson,False,False
+12,5,Petra Nemcova,133,Petra Nemcova,True,Petra Nemcova,True,True
+12,6,Chris Jericho,132,Chris Jericho,True,Chris Jericho,True,True
+12,7,Kendra Wilkinson,137,Romeo,False,Kendra Wilkinson,True,False
+12,8,Romeo,135,Ralph Macchio,False,Ralph Macchio,False,True
+12,9,Ralph Macchio,127,Ralph Macchio,True,Ralph Macchio,True,True
+12,11,Chelsea Kane,128,,False,,False,True
+13,1,Metta World Peace (Ron),142,Metta World Peace (Ron),True,Metta World Peace (Ron),True,True
+13,2,Elisabetta Canalis,138,Chaz Bono,False,Chaz Bono,False,True
+13,3,Kristin Cavallari,145,Chaz Bono,False,Chaz Bono,False,True
+13,4,Chynna Phillips,144,Carson Kressley,False,Carson Kressley,False,True
+13,5,Carson Kressley,146,Carson Kressley,True,Carson Kressley,True,True
+13,6,Chaz Bono,147,Chaz Bono,True,Chaz Bono,True,True
+13,7,David Arquette,139,Nancy Grace,False,Nancy Grace,False,True
+13,8,Nancy Grace,148,Nancy Grace,True,Nancy Grace,True,True
+13,9,Hope Solo,143,Hope Solo,True,Hope Solo,True,True
+13,11,Ricki Lake,140,,False,,False,True
+14,2,Martina Navratilova,156,Martina Navratilova,True,Martina Navratilova,True,True
+14,3,Jack Wagner,151,Jack Wagner,True,Jack Wagner,True,True
+14,4,Sherri Sheperd,152,Gladys Knight,False,Gladys Knight,False,True
+14,5,Gavin DeGraw,158,Gavin DeGraw,True,Gavin DeGraw,True,True
+14,6,Gladys Knight,159,Gladys Knight,True,Gladys Knight,True,True
+14,7,Jaleel White,153,Melissa Gilbert,False,Melissa Gilbert,False,True
+14,8,Roshon Fegan,154,Melissa Gilbert,False,Melissa Gilbert,False,True
+14,9,Maria Menounos,161,Katherine Jenkins,False,Katherine Jenkins,False,True
+14,11,William Levy,150,,False,,False,True
+15,1,Pamela Anderson,169,Pamela Anderson,True,Pamela Anderson,True,True
+15,2,Joey Fatone,171,Bristol Palin,False,Bristol Palin,False,True
+15,3,Helio Castroneves,170,Bristol Palin,False,Bristol Palin,False,True
+15,4,Bristol Palin,173,Kirstie Alley,False,Bristol Palin,True,False
+15,6,Sabrina Bryan,163,Emmitt Smith,False,Emmitt Smith,False,True
+15,8,Gilles Marini,162,Kirstie Alley,False,Kirstie Alley,False,True
+15,9,Apolo Anton Ohno,166,Emmitt Smith,False,Emmitt Smith,False,True
+15,11,Kelly Monaco,165,,False,,False,True
+16,3,Dorothy Hamill,177,Wynonna Judd,False,Wynonna Judd,False,True
+16,4,Lisa Vanderpump,185,Lisa Vanderpump,True,Lisa Vanderpump,True,True
+16,5,D. L. Hughley,181,D. L. Hughley,True,D. L. Hughley,True,True
+16,6,Victor Ortiz,178,Victor Ortiz,True,Victor Ortiz,True,True
+16,7,Andy Dick,182,Andy Dick,True,Andy Dick,True,True
+16,8,Sean Lowe,186,Sean Lowe,True,Sean Lowe,True,True
+16,9,Ingo Rademacher,175,Ingo Rademacher,True,Ingo Rademacher,True,True
+16,10,Alexandra Raisman,179,Jacoby Jones,False,Jacoby Jones,False,True
+16,11,Zendaya,176,,False,,False,True
+17,2,Keyshawn Johnson,193,Bill Nye,False,Bill Nye,False,True
+17,3,Bill Nye,198,Bill Nye,True,Bill Nye,True,True
+17,4,Valerie Harper,187,Valerie Harper,True,Valerie Harper,True,True
+17,5,Christina Milian,195,Leah Remini,False,Bill Engvall,False,False
+17,7,"Nicole ""Snooki"" Polizzi",196,Bill Engvall,False,Bill Engvall,False,True
+17,8,Brant Daugherty,188,Bill Engvall,False,Bill Engvall,False,True
+17,9,Elizabeth Berkley Lauren,189,Bill Engvall,False,Bill Engvall,False,True
+17,10,Leah Remini,190,Bill Engvall,False,Bill Engvall,False,True
+17,11,Bill Engvall,194,Bill Engvall,True,Bill Engvall,True,True
+17,12,Corbin Bleu,191,,False,,False,True
+18,2,Sean Avery,203,Billy Dee Williams,False,Billy Dee Williams,False,True
+18,3,Billy Dee Williams,199,Drew Carey,False,Drew Carey,False,True
+18,5,Cody Simpson,209,Drew Carey,False,Drew Carey,False,True
+18,6,Drew Carey,208,Drew Carey,True,Drew Carey,True,True
+18,7,NeNe Leakes,210,NeNe Leakes,True,NeNe Leakes,True,True
+18,8,Danica McKellar,200,James Maslow,False,James Maslow,False,True
+18,9,Charlie White,205,Candace Cameron Bure,False,Charlie White,True,False
+18,10,James Maslow,201,Candace Cameron Bure,False,Candace Cameron Bure,False,True
+18,11,Candace Cameron Bure,202,,False,,False,True
+19,1,Lolo Jones,216,Betsey Johnson,False,Betsey Johnson,False,True
+19,2,Tavis Smiley,221,Tavis Smiley,True,Tavis Smiley,True,True
+19,3,Randy Couture,217,Randy Couture,True,Randy Couture,True,True
+19,4,Betsey Johnson,219,Jonathan Bennett,False,Jonathan Bennett,False,True
+19,6,Jonathan Bennett,212,Tommy Chong,False,Tommy Chong,False,True
+19,7,Antonio Sabato Jr.,211,Michael Waltrip,False,Michael Waltrip,False,True
+19,8,Michael Waltrip,220,Michael Waltrip,True,Michael Waltrip,True,True
+19,9,Lea Thompson,213,Tommy Chong,False,Tommy Chong,False,True
+19,10,Tommy Chong,218,Tommy Chong,True,Tommy Chong,True,True
+19,11,Bethany Mota,222,Bethany Mota,True,Bethany Mota,True,True
+19,12,Janel Parrish,214,,False,,False,True
+20,2,Redfoo,233,Charlotte McKinney,False,Charlotte McKinney,False,True
+20,3,Charlotte McKinney,231,Charlotte McKinney,True,Charlotte McKinney,True,True
+20,4,Michael Sam,229,Suzanne Somers,False,Suzanne Somers,False,True
+20,5,Suzanne Somers,224,Robert Herjavec,False,Robert Herjavec,False,True
+20,6,Patti LaBelle,234,Robert Herjavec,False,Patti LaBelle,True,False
+20,7,Willow Shields,225,Robert Herjavec,False,Robert Herjavec,False,True
+20,8,Robert Herjavec,230,Robert Herjavec,True,Robert Herjavec,True,True
+20,9,Nastia Liukin,228,Noah Galloway,False,Noah Galloway,False,True
+20,11,Riker Lynch,226,,False,,False,True
+21,2,Victor Espinoza,239,Chaka Khan,False,Chaka Khan,False,True
+21,3,Kim Zolciak-Biermann,247,Paula Deen,False,Paula Deen,False,True
+21,4,Gary Busey,236,Gary Busey,True,Gary Busey,True,True
+21,6,Paula Deen,248,Paula Deen,True,Paula Deen,True,True
+21,7,Hayes Grier,245,Alek Skarlatos,False,Hayes Grier,True,False
+21,8,Andy Grammer,242,Andy Grammer,True,Andy Grammer,True,True
+21,9,Alexa PenaVega,237,Tamar Braxton,False,Tamar Braxton,False,True
+21,10,Tamar Braxton,243,Alek Skarlatos,False,Alek Skarlatos,False,True
+21,11,Carlos PenaVega,238,Alek Skarlatos,False,Alek Skarlatos,False,True
+21,12,Alek Skarlatos,240,,False,,False,True
+22,2,Geraldo Rivera,256,Geraldo Rivera,True,Geraldo Rivera,True,True
+22,3,Mischa Barton,249,Mischa Barton,True,Mischa Barton,True,True
+22,4,Marla Maples,260,Doug Flutie,False,Doug Flutie,False,True
+22,6,Doug Flutie,252,Doug Flutie,True,Doug Flutie,True,True
+22,7,Kim Fields,250,Jodie Sweetin,False,Von Miller,False,False
+22,8,Jodie Sweetin,251,Wanya Morris,False,Wanya Morris,False,True
+22,9,Antonio Brown,254,Antonio Brown,True,Antonio Brown,True,True
+22,11,Paige VanZant,255,,False,,False,True
+23,2,Jake T. Austin,261,Rick Perry,False,Rick Perry,False,True
+23,3,Rick Perry,268,Rick Perry,True,Rick Perry,True,True
+23,4,Babyface,270,Babyface,True,Babyface,True,True
+23,6,Amber Rose,267,Amber Rose,True,Amber Rose,True,True
+23,7,Maureen McCormick,262,Marilu Henner,False,Marilu Henner,False,True
+23,8,Ryan Lochte,264,Marilu Henner,False,Marilu Henner,False,True
+23,9,Marilu Henner,263,Marilu Henner,True,Marilu Henner,True,True
+23,10,Terra Jole,273,Calvin Johnson Jr.,False,Calvin Johnson Jr.,False,True
+23,11,Jana Kramer,272,Jana Kramer,True,Jana Kramer,True,True
+23,12,Calvin Johnson Jr.,265,,False,,False,True
+24,2,Chris Kattan,282,Chris Kattan,True,Chris Kattan,True,True
+24,3,Charo,274,Charo,True,Charo,True,True
+24,4,Mr. T,275,Mr. T,True,Mr. T,True,True
+24,5,Erika Jayne,283,Bonner Bolton,False,Erika Jayne,True,False
+24,6,Heather Morris,276,Nick Viall,False,Nick Viall,False,True
+24,7,Nancy Kerrigan,277,Bonner Bolton,False,Bonner Bolton,False,True
+24,8,Bonner Bolton,278,Bonner Bolton,True,Bonner Bolton,True,True
+24,9,Simone Biles,279,David Ross,False,David Ross,False,True
+24,11,David Ross,280,,False,,False,True
+25,2,Barbara Corcoran,293,Barbara Corcoran,True,Barbara Corcoran,True,True
+25,4,Derek Fisher,289,Derek Fisher,True,Derek Fisher,True,True
+25,5,Sasha Pieterse,286,Nick Lachey,False,Nick Lachey,False,True
+25,6,Nick Lachey,296,Nick Lachey,True,Nick Lachey,True,True
+25,7,Nikki Bella,290,Nikki Bella,True,Nikki Bella,True,True
+25,8,Terrell Owens,291,Drew Scott,False,Drew Scott,False,True
+25,9,Victoria Arlen,292,Drew Scott,False,Drew Scott,False,True
+25,10,Drew Scott,297,Drew Scott,True,Drew Scott,True,True
+25,11,Frankie Muniz,287,,False,,False,True
+26,1,Jamie Anderson,299,Kareem Abdul-Jabbar,False,Kareem Abdul-Jabbar,False,True
+26,2,Kareem Abdul-Jabbar,301,Kareem Abdul-Jabbar,True,Kareem Abdul-Jabbar,True,True
+26,3,Jennie Finch Daigle,303,Jennie Finch Daigle,True,Jennie Finch Daigle,True,True
+26,5,Tonya Harding,306,,False,,False,True
+27,1,Nikki Glaser,317,Nikki Glaser,True,Nikki Glaser,True,True
+27,2,Danelle Umstead,314,Danelle Umstead,True,Danelle Umstead,True,True
+27,3,Nancy McKeon,311,Joe Amabile,False,Joe Amabile,False,True
+27,4,Tinashe,319,Joe Amabile,False,Joe Amabile,False,True
+27,6,Mary Lou Retton,315,John Schneider,False,John Schneider,False,True
+27,7,John Schneider,312,Joe Amabile,False,Joe Amabile,False,True
+27,8,Juan Pablo Di Pace,309,Joe Amabile,False,Joe Amabile,False,True
+27,10,Evanna Lynch,310,,False,,False,True
+28,2,Mary Wilson,329,Mary Wilson,True,Lamar Odom,False,False
+28,3,Ray Lewis,325,Lamar Odom,False,Lamar Odom,False,True
+28,4,Lamar Odom,326,Lamar Odom,True,Lamar Odom,True,True
+28,6,Sailor Brinkley-Cook,327,Sean Spicer,False,Sean Spicer,False,True
+28,7,Karamo Brown,332,Sean Spicer,False,Sean Spicer,False,True
+28,8,Kate Flannery,322,Sean Spicer,False,Sean Spicer,False,True
+28,9,Sean Spicer,328,Sean Spicer,True,Sean Spicer,True,True
+28,10,James Van Der Beek,323,James Van Der Beek,True,James Van Der Beek,True,True
+28,12,Kel Mitchell,324,,False,,False,True
+29,2,Charles Oakley,339,Charles Oakley,True,Charles Oakley,True,True
+29,3,Carole Baskin,346,Carole Baskin,True,Carole Baskin,True,True
+29,4,Anne Heche,334,Anne Heche,True,Anne Heche,True,True
+29,5,Jesse Metcalfe,335,Jesse Metcalfe,True,Jesse Metcalfe,True,True
+29,6,Veron Davis,340,Veron Davis,True,Veron Davis,True,True
+29,7,Monica Aldama,347,Monica Aldama,True,Monica Aldama,True,True
+29,8,Chrishell Stause,336,Skai Jackson,False,Nelly,False,False
+29,9,AJ McLean,343,AJ McLean,True,AJ McLean,True,True
+29,10,Skai Jackson,337,Nelly,False,Johnny Weir,False,False
+29,12,Justina Machado,338,,False,,False,True
+30,2,Martin Kove,349,Martin Kove,True,Martin Kove,True,True
+30,3,Christine Chiu,361,Brian Austin Green,False,Brian Austin Green,False,True
+30,4,Brian Austin Green,350,Brian Austin Green,True,Brian Austin Green,True,True
+30,5,Melanie C,357,"Mike ""The Miz"" Mizanin",False,"Mike ""The Miz"" Mizanin",False,True
+30,6,Kenya Moore,362,Kenya Moore,True,Kenya Moore,True,True
+30,7,"Mike ""The Miz"" Mizanin",353,"Mike ""The Miz"" Mizanin",True,"Mike ""The Miz"" Mizanin",True,True
+30,8,Jimmie Allen,358,Jimmie Allen,True,Jimmie Allen,True,True
+30,9,Melora Hardin,351,Melora Hardin,True,Cody Rigsby,False,False
+30,11,Iman Shumpert,355,,False,,False,True
+31,1,Jason Lewis,364,Jason Lewis,True,Jason Lewis,True,True
+31,2,Teresa Giudice,376,Cheryl Ladd,False,Cheryl Ladd,False,True
+31,3,Cheryl Ladd,365,Cheryl Ladd,True,Cheryl Ladd,True,True
+31,4,Sam Champion,371,Sam Champion,True,Sam Champion,True,True
+31,5,Joseph Baena,367,Vinny Guadagnino,False,Vinny Guadagnino,False,True
+31,6,Selma Blair,366,Vinny Guadagnino,False,Vinny Guadagnino,False,True
+31,7,Jordin Sparks,373,Vinny Guadagnino,False,Vinny Guadagnino,False,True
+31,8,Heidi D'Amelio,374,Heidi D'Amelio,True,Vinny Guadagnino,False,False
+31,9,Trevor Donovan,368,Trevor Donovan,True,Trevor Donovan,True,True
+31,11,Wayne Brady,370,,False,,False,True
+32,1,Matt Walsh,386,Matt Walsh,True,Matt Walsh,True,True
+32,2,Jamie Lynn Spears,380,Mauricio Umansky,False,Mauricio Umansky,False,True
+32,3,Tyson Beckford,387,Tyson Beckford,True,Tyson Beckford,True,True
+32,4,Adrian Peterson,385,Mauricio Umansky,False,Mauricio Umansky,False,True
+32,5,Mira Sorvino,381,Mira Sorvino,True,Harry Jowsey,False,False
+32,6,Mauricio Umansky,391,Harry Jowsey,False,Harry Jowsey,False,True
+32,7,Lele Pons,389,Harry Jowsey,False,Harry Jowsey,False,True
+32,8,Barry Williams,382,Harry Jowsey,False,Harry Jowsey,False,True
+32,9,Harry Jowsey,390,Harry Jowsey,True,Harry Jowsey,True,True
+32,12,Alyson Hannigan,383,,False,,False,True
+33,2,Tori Spelling,394,Reginald VelJohnson,False,Reginald VelJohnson,False,True
+33,3,Eric Roberts,395,Reginald VelJohnson,False,Reginald VelJohnson,False,True
+33,4,Brooks Nader,403,Dwight Howard ,False,Brooks Nader,True,False
+33,5,Phaedra Parks,404,Phaedra Parks,True,Phaedra Parks,True,True
+33,6,Jenn Tran,405,Danny Amendola,False,Ilona Maher,False,False
+33,7,Dwight Howard ,398,Dwight Howard ,True,Dwight Howard ,True,True
+33,10,Chandler Kinney,397,,False,,False,True
+34,2,Corey Feldman,407,Corey Feldman,True,Corey Feldman,True,True
+34,3,Lauren Jauregui,415,Lauren Jauregui,True,Lauren Jauregui,True,True
+34,4,Hilaria Baldwin,414,Andy Richter,False,Andy Richter,False,True
+34,6,Scott Hoying,416,Andy Richter,False,Andy Richter,False,True
+34,7,Jen Affleck,418,Andy Richter,False,Andy Richter,False,True
+34,8,Danielle Fishel,408,Andy Richter,False,Andy Richter,False,True
+34,9,Andy Richter,412,Andy Richter,True,Andy Richter,True,True
+34,10,Whitney Leavitt,419,Dylan Efron,False,Dylan Efron,False,True
+34,12,Elaine Hendrix,409,,False,,False,True

@@ -1,0 +1,54 @@
+\section{Conclusions and Recommendations}
+
+\subsection{Summary of Key Findings}
+
+This paper develops a mechanism-consistent inference framework to estimate unobserved fan votes in Dancing With The Stars. Our analysis of 421 contestants across 34 seasons yields five major findings:
+
+\textbf{Finding 1: Fan votes can be estimated from elimination patterns.} Our model achieves 52\% elimination accuracy and 80\% bottom-2 hit rate, far exceeding random baselines. The key insight is that contestants who survive despite low judge scores must have strong fan backing.
+
+\textbf{Finding 2: The percent system favors fans slightly more than the rank system.} While both systems agree 92\% of the time, the percent system saved 8\% more fan favorites by preserving cardinal vote magnitudes rather than converting to ordinal ranks.
+
+\textbf{Finding 3: Controversial contestants share common characteristics.} Winners like Bobby Bones and finalists like Bristol Palin have strong prior fan bases, below-average technique, and large judge-fan gaps ($\Delta > 5$). Under alternative systems, they would place 2-4 positions lower.
+
+\textbf{Finding 4: Partners affect technique, not popularity.} Partner effects on judge scores ($\beta = 0.022$, $p < 0.001$) but not fan votes. Age is the strongest predictor ($r = -0.35$ for fan support), with the steeper fan decline suggesting audience bias beyond physical limitations.
+
+\textbf{Finding 5: A dynamic-weight system can reduce controversy by 70\%.} Our proposed system maintains 91\% agreement with historical outcomes while significantly reducing controversial results through stage-appropriate weighting and technical floors.
+
+\subsection{Recommendations}
+
+\textbf{For Producers:}
+\begin{enumerate}
+\item Adopt dynamic weights evolving from 60\% judge early to 70\% fan in finals
+\item Implement technical floors requiring minimum competence to advance
+\item Increase transparency about score combination each week
+\item Monitor controversy index and adjust weights if systematic biases emerge
+\end{enumerate}
+
+\textbf{For Researchers:} Mechanism-consistent inference is powerful for estimating hidden preferences. The key is modeling actual decision processes, not imposing arbitrary assumptions. The framework generalizes to any setting with known rules but hidden inputs.
+
+\textbf{For Fans:} The current system balances judge and fan input reasonably well (92\% agreement). Controversial outcomes reflect genuine preference divergence, not manipulation.
+
+\subsection{Broader Impact}
+
+This work demonstrates how \textbf{inverse inference} reveals hidden preferences: observed outcomes + known mechanisms = unobserved preferences. The methodology generalizes to:
+\begin{itemize}
+\item \textbf{Political elections:} Inferring voter preferences from outcomes under known electoral rules (plurality, ranked choice, etc.)
+\item \textbf{Sports rankings:} Estimating true skill from match results using tournament structure as the mechanism
+\item \textbf{Recommendation systems:} Inferring user preferences from click behavior under known ranking algorithms
+\item \textbf{Market research:} Estimating demand from sales data under known pricing and promotion rules
+\item \textbf{Academic hiring:} Inferring committee preferences from hiring decisions under known evaluation criteria
+\end{itemize}
+
+The key insight is universal: when we understand how decisions are made, we can work backward to infer the inputs that produced those decisions.
+
+\subsection{Limitations and Future Work}
+
+Several limitations merit acknowledgment: (1) our model cannot capture unobserved factors like social media buzz or producer storylines; (2) we assume sincere voting, though strategic behavior may exist; (3) Google Trends captures curiosity, not necessarily voting intent; (4) correlations identified may not be causal; (5) results are specific to DWTS and may not generalize to other formats.
+
+Future work could: (1) incorporate social media data for real-time popularity signals; (2) use hierarchical models for season-specific effects; (3) develop dynamic Bayesian networks for explicit momentum modeling; (4) partner with producers for ground-truth validation.
+
+\subsection{Final Remarks}
+
+DWTS faces an inherent tension between rewarding skill and popularity. No system perfectly satisfies both objectives. Our dynamic-weight proposal offers a principled approach: emphasize technique early (when contestants learn) and fan connection late (when emotional investment peaks).
+
+The ``best'' system depends on show objectives; our framework quantifies tradeoffs to inform design choices. In a world of hidden preferences and complex mechanisms, the ability to work backward from outcomes to inputs is a powerful analytical capability.

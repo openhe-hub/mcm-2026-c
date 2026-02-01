@@ -1,0 +1,113 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MCM/ICM LaTeX Template %%
+%% 2026 MCM/ICM           %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{left=1in,right=0.75in,top=1in,bottom=1in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\Problem}{C}
+\newcommand{\Team}{2628056}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Fonts
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+
+% Graphics
+\usepackage[pdftex]{graphicx}
+\usepackage{xcolor}
+\usepackage{subfig}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% Layout - 紧凑但不过分
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5em}
+
+% Figures
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\setlength{\textfloatsep}{10pt}
+\setlength{\floatsep}{10pt}
+\setlength{\intextsep}{10pt}
+
+% Headers
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\lhead{Team \Team}
+\rhead{Page \thepage}
+\cfoot{}
+
+% References
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+
+% Hyperlinks
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\graphicspath{{./}{../../outputs/}}
+\DeclareGraphicsExtensions{.pdf,.jpg,.png}
+
+%%%%%%%%%%% Summary Page %%%%%%%%%%%
+\thispagestyle{empty}
+\vspace*{-16ex}
+\centerline{\begin{tabular}{*3{c}}
+	\parbox[t]{0.3\linewidth}{\begin{center}\textbf{Problem Chosen}\\ \Large \textcolor{red}{\Problem}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{2026\\ MCM/ICM\\ Summary Sheet}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{Team Control Number}\\ \Large \textcolor{red}{\Team}\end{center}}	\\
+	\hline
+\end{tabular}}
+
+\vspace{2ex}
+\begin{center}
+\textbf{\large Data With The Stars: Estimating Unobserved Fan Votes Through Mechanism-Consistent Inference}
+\end{center}
+
+\vspace{1ex}
+\noindent\textbf{Problem:} Dancing With The Stars (DWTS) combines judge scores and undisclosed fan votes to determine eliminations. We develop a mechanism-consistent inference framework to estimate these hidden fan vote shares.
+
+\noindent\textbf{Approach:} We model latent support as $u_{i,s,t} = \alpha_i + \beta_{\text{partner}} + \mathbf{x}'\boldsymbol{\theta} + \delta z_{i,s,t} + g_{i,s,t}$, convert to vote shares via softmax, and maximize elimination likelihood under the show's actual scoring rules (rank system S1-2, percent system S3-27, bottom-2+save S28+).
+
+\noindent\textbf{Results:}
+\begin{itemize}
+\item \textbf{Q1 (Fan Votes):} 52.3\% elimination prediction accuracy; 79.9\% bottom-2 hit rate. Judge-fan divergence significant ($\sigma=1.86$): Iman Shumpert ranked 14th by judges but 2nd by fans.
+\item \textbf{Q2 (Systems):} Rank and percent systems achieve similar accuracy (44.1\% vs 44.8\%), agree 92\% of time, but percent system amplifies fan influence in close races.
+\item \textbf{Q3 (Controversies):} Bobby Bones (S27 winner) would place 5th under rank system ($\Delta=-4$); Bristol Palin (S11) would place 6th vs actual 3rd ($\Delta=-3$).
+\item \textbf{Q4 (Attributes):} Partner effect $\beta=0.022$ ($p<0.001$) on judge scores but negligible on fan votes. Age strongly predicts both: $r_{\text{judge}}=-0.30$, $r_{\text{fan}}=-0.35$ ($p<0.0001$).
+\item \textbf{Q5 (New System):} Dynamic weights (60\% judge early $\to$ 70\% fan in finals) + technical floor reduces controversy 69.5\% while maintaining 91.3\% historical agreement.
+\end{itemize}
+
+\noindent\textbf{Keywords:} mechanism design, inverse inference, Plackett-Luce model, counterfactual analysis
+
+%%%%%%%%%%% Main Content %%%%%%%%%%%
+\clearpage
+\tableofcontents
+\clearpage
+\setcounter{page}{1}
+
+\input{sections/01_introduction}
+\input{sections/02_assumptions}
+\input{sections/03_model}
+\input{sections/04_results}
+\input{sections/05_sensitivity}
+\input{sections/06_strengths_weaknesses}
+\input{sections/07_conclusions}
+
+\bibliography{references}
+
+\end{document}

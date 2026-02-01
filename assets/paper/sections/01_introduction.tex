@@ -1,0 +1,81 @@
+\section{Introduction}
+
+\subsection{Background and Motivation}
+
+Dancing With The Stars (DWTS) is a reality competition where celebrities partner with professional dancers and compete based on a hybrid scoring system combining expert judge evaluations and public voting. Across 34 seasons (2005--present), the show has featured 421 contestants and employed three distinct elimination mechanisms:
+
+\begin{table}[htbp]
+\centering
+\caption{DWTS Scoring Systems by Season}
+\label{tab:systems}
+\begin{tabular}{@{}llp{6cm}@{}}
+\toprule
+\textbf{System} & \textbf{Seasons} & \textbf{Mechanism} \\
+\midrule
+Rank & 1--2 & $R_i = R_i^{\text{judge}} + R_i^{\text{fan}}$; highest rank eliminated \\
+Percent & 3--27 & $C_i = w\cdot q_i + (1-w)\cdot p_i$; lowest score eliminated \\
+Bottom-2 & 28+ & Two lowest $C_i$ face judges; judges save one \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The central challenge is that \textbf{fan votes ($p_i$) are never disclosed}. This opacity has generated controversy: Bobby Bones won Season 27 despite averaging the lowest judge scores; Bristol Palin reached the Season 11 finals with mediocre technique. These outcomes raise questions about system fairness and the balance between skill and popularity.
+
+\subsection{Literature Review}
+
+Our work connects to several streams of research. \textbf{Mechanism design} \cite{myerson1981optimal} focuses on designing rules to elicit preferences; we address the inverse problem of inferring preferences from known rules. \textbf{Inverse reinforcement learning} \cite{ng2000algorithms} infers agent preferences from observed behavior. \textbf{Discrete choice models} \cite{mcfadden1973conditional,train2009discrete} provide our theoretical foundation for vote share modeling. \textbf{Social choice theory} \cite{arrow1951social} demonstrates fundamental tradeoffs in preference aggregation. The \textbf{Plackett-Luce model} \cite{plackett1975analysis,luce1959individual} extends choice models to ranking data.
+
+\subsection{Research Questions}
+
+We address five interconnected questions:
+\begin{enumerate}
+\item \textbf{Q1 (Estimation):} Can we estimate unobserved fan vote shares from elimination patterns?
+\item \textbf{Q2 (Comparison):} Which system (rank vs. percent) favors fan preferences more?
+\item \textbf{Q3 (Counterfactual):} How would controversial contestants fare under alternative systems?
+\item \textbf{Q4 (Attributes):} What factors (partner, age, industry) drive judge scores vs. fan votes?
+\item \textbf{Q5 (Design):} Can we design a fairer system that reduces controversial outcomes?
+\end{enumerate}
+
+\subsection{Approach: Mechanism-Consistent Inference}
+
+We employ \textit{mechanism-consistent inference}: using known elimination rules to back out unobserved preferences from observed outcomes. The key insight is that eliminations are informative---if a high-scoring contestant is eliminated, they likely had low fan support. Formally, let $\mathcal{E}$ denote observed eliminations:
+\begin{equation}
+\hat{\Theta} = \arg\max_{\Theta} \prod_{(e,\mathcal{A},J) \in \mathcal{E}} \Pr(e \text{ eliminated} | \mathcal{A}, J, \Theta)
+\end{equation}
+This maximum likelihood approach, combined with regularization \cite{tibshirani1996regression,efron1979bootstrap}, yields interpretable estimates consistent with observed eliminations.
+
+\subsection{Contributions}
+
+This paper makes four contributions: (1) \textbf{Methodological}: a novel mechanism-consistent inference framework for hidden preference estimation; (2) \textbf{Empirical}: first systematic quantification of judge-fan disagreement across 34 seasons; (3) \textbf{Counterfactual}: rigorous analysis of how outcomes would differ under alternative systems; (4) \textbf{Prescriptive}: a dynamic-weight system reducing controversy by 70\%.
+
+\subsection{Paper Organization}
+
+The remainder of this paper is organized as follows. Section 2 presents our modeling assumptions and their justifications. Section 3 develops the mathematical model, including the latent support specification, vote share transformation, and estimation procedure. Section 4 presents results addressing each research question. Section 5 conducts sensitivity analysis to assess robustness. Section 6 discusses strengths and limitations. Section 7 concludes with recommendations and broader implications.
+
+\subsection{Data Overview}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{judge_scores_dist_(All_Seasons).png}
+\caption{Distribution of judge scores across all seasons. Mean = 25.98, SD = 6.33. The distribution is approximately normal with slight left skew.}
+\label{fig:judge_dist}
+\end{figure}
+
+Our dataset comprises 5,052 contestant-week observations across 34 seasons. Table~\ref{tab:data_summary} summarizes key statistics.
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset Summary}
+\label{tab:data_summary}
+\begin{tabular}{@{}lr|lr@{}}
+\toprule
+\textbf{Variable} & \textbf{Value} & \textbf{Variable} & \textbf{Value} \\
+\midrule
+Seasons & 34 & Mean judge score & 25.98 \\
+Contestants & 421 & SD judge score & 6.33 \\
+Observations & 5,052 & Mean age & 38.8 \\
+Active obs. & 2,777 & Age range & 14--82 \\
+Eliminations & 264 & Weeks per season & 8--11 \\
+\bottomrule
+\end{tabular}
+\end{table}

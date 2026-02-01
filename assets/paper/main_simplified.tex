@@ -1,0 +1,144 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MCM/ICM LaTeX Template %%
+%% 2026 MCM/ICM           %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{left=1in,right=0.75in,top=1in,bottom=1in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Replace ABCDEF in the next line with your chosen problem
+% and replace 1111111 with your Team Control Number
+\newcommand{\Problem}{C}
+\newcommand{\Team}{2628056}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Use standard fonts instead of newtx
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+
+\usepackage[pdftex]{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\lhead{Team \Team}
+\rhead{}
+\cfoot{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\graphicspath{{.}{../../outputs/}}  % Include outputs directory for figures
+\DeclareGraphicsExtensions{.pdf, .jpg, .tif, .png}
+\thispagestyle{empty}
+\vspace*{-16ex}
+\centerline{\begin{tabular}{*3{c}}
+	\parbox[t]{0.3\linewidth}{\begin{center}\textbf{Problem Chosen}\\ \Large \textcolor{red}{\Problem}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{2026\\ MCM/ICM\\ Summary Sheet}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{Team Control Number}\\ \Large \textcolor{red}{\Team}\end{center}}	\\
+	\hline
+\end{tabular}}
+%%%%%%%%%%% Begin Summary %%%%%%%%%%%
+\begin{center}
+\textbf{Data With The Stars: Estimating Unobserved Fan Votes Through Mechanism-Consistent Inference}
+\end{center}
+
+\vspace{1ex}
+
+Dancing With The Stars (DWTS) combines judge scores and fan votes to determine eliminations, but fan votes are never publicly disclosed. We develop a mechanism-consistent inference framework to estimate unobserved fan vote shares using elimination patterns, judge scores, and external popularity metrics.
+
+\textbf{Key Findings:}
+
+\textbf{1. Fan Vote Estimation (Q1):} We successfully estimate fan vote shares with 52\% elimination prediction accuracy and 80\% bottom-2 hit rate. Our model reveals significant divergence between judge preferences and fan support (controversy index $\sigma=1.86$). Most controversial cases include Iman Shumpert (S30, judge rank 14 vs fan rank 2) and Bobby Bones (S27, judge rank 9 vs fan rank 2).
+
+\textbf{2. System Comparison (Q2):} The rank system (S1-S2) and percent system (S3-S27) show similar elimination accuracy (44\%), but the percent system creates more controversy when preferences diverge. Systems agree 92\% of the time. The percent system favors fans slightly more, especially when fan vote share significantly exceeds judge share.
+
+\textbf{3. Controversial Contestants (Q3):} Fan-favorite contestants like Bobby Bones and Bristol Palin benefited substantially from the percent system. Counterfactual analysis shows Bobby Bones would have placed 5th (vs actual 1st) under a rank system, and Bristol Palin would have placed 6th (vs actual 3rd). These contestants typically have strong fan bases despite lower technical scores.
+
+\textbf{4. Attribute Effects (Q4):} Partner quality significantly impacts both judge scores ($R^2=0.229$) and fan votes ($R^2=0.349$). Top partners like Derek Hough (fan support 0.212) and Valentin Chmerkovskiy (0.162) consistently elevate performance. Age shows strong negative correlation with both metrics ($r=-0.30$ for judges, $r=-0.35$ for fans). Athletes and actors are most popular; models and comedians struggle.
+
+\textbf{5. Proposed System (Q5):} Our dynamic-weight hybrid system reduces controversy by 69.5\% while maintaining 91\% agreement with historical eliminations. The system balances technical standards early (60\% judge weight) with fan preferences in finals (70\% fan weight), implements a technical floor to prevent purely popularity-driven outcomes, and includes a popularity ceiling to ensure minimum skill requirements.
+
+\textbf{Methodology:} We employ mechanism inversion using latent support models, softmax transformations, and elimination likelihood functions with smoothness regularization. The approach respects actual decision-making processes, incorporates uncertainty, and enables counterfactual analysis.
+
+\textbf{Impact:} This framework provides producers with quantifiable improvements in fairness and transparency, offers researchers a generalizable method for inferring hidden preferences from observed outcomes, and demonstrates that observed outcomes + known mechanisms can reveal unobserved preferences.
+
+\textbf{Keywords:} mechanism design, inverse inference, voting systems, Bayesian estimation, counterfactual analysis
+
+%%%%%%%%%%% End Summary %%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\pagestyle{fancy}
+\tableofcontents
+\newpage
+\setcounter{page}{1}
+\rhead{Page \thepage\ }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction and Problem Restatement}
+
+\subsection{Background}
+
+Dancing With The Stars pairs celebrities with professional dancers in a competition judged by both expert panels and public voting. The show has used different scoring systems across its 34 seasons:
+
+\begin{itemize}
+\item \textbf{Rank System} (S1-S2): Combined judge ranks and fan vote ranks
+\item \textbf{Percent System} (S3-S27): Weighted combination of judge score percentages and fan vote percentages
+\item \textbf{Bottom-2 + Save} (S28+): Judges save one of bottom two contestants
+\end{itemize}
+
+A central challenge is that \textbf{fan votes are never disclosed}, making it impossible to directly assess whether outcomes reflect technical merit, popularity, or both.
+
+\subsection{Problem Statement}
+
+We address five key questions:
+
+\begin{enumerate}
+\item \textbf{Estimate fan votes}: Develop a model to infer unobserved fan vote shares from elimination patterns
+\item \textbf{Compare systems}: Analyze which scoring system (rank vs percent) favors fan preferences more
+\item \textbf{Controversial cases}: Examine specific contestants who sparked debate about fairness
+\item \textbf{Attribute effects}: Quantify the impact of partners and celebrity characteristics
+\item \textbf{Propose improvements}: Design a fairer, more transparent scoring system
+\end{enumerate}
+
+\subsection{Our Approach}
+
+We employ \textbf{mechanism-consistent inference}: using the known elimination mechanism (scoring rules) to back out unobserved fan preferences from observed outcomes. This approach:
+
+\begin{itemize}
+\item Respects the actual decision-making process
+\item Incorporates uncertainty about unobserved variables
+\item Enables counterfactual analysis of alternative systems
+\item Provides interpretable, actionable insights
+\end{itemize}
+
+\section{Assumptions and Justifications}
+
+\subsection{Core Assumptions}
+
+\textbf{A1: Rational Elimination} - Contestants with lowest combined scores are eliminated (with noise). \textit{Justification}: Show follows stated rules; deviations are rare and documented. \textit{Impact}: Enables likelihood-based estimation.
+
+\textbf{A2: Smooth Popularity Trajectories} - Fan support changes gradually week-to-week. \textit{Justification}: Sudden popularity shifts are rare; performances build momentum. \textit{Impact}: Allows regularization to improve estimates.
+
+\textbf{A3: Judge Scores Influence Fan Votes} - Strong performances increase fan support. \textit{Justification}: Viewers see performances; judge feedback shapes perceptions. \textit{Impact}: Coefficient $\delta$ captures this effect.
+
+\textbf{A4: External Popularity Proxies} - Google Trends correlates with fan engagement. \textit{Justification}: Search behavior reflects interest; validated in prior research. \textit{Impact}: Improves estimation when available.
+
+\subsection{Simplifying Assumptions}
+
+\textbf{S1: Homogeneous Voting Behavior} - All fan votes weighted equally. \textit{Limitation}: Ignores voting limits, demographics. \textit{Mitigation}: Focus on relative shares, not absolute counts.
+
+\textbf{S2: No Strategic Voting} - Fans vote for favorites, not strategically. \textit{Limitation}: Some fans may vote to save underdogs. \textit{Mitigation}: Effect likely small; model captures aggregate behavior.
+
+\textbf{S3: Independent Eliminations} - Each week's elimination independent of past. \textit{Limitation}: Momentum effects exist. \textit{Mitigation}: Smooth trajectory terms capture persistence.
+
+\section{Model Development}
+
+[Content continues in next section...]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

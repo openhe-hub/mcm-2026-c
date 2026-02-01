@@ -1,0 +1,39 @@
+\section{Strengths and Weaknesses}
+
+\subsection{Strengths}
+
+\textbf{1. Mechanism-Consistent Approach.} Our model respects actual elimination rules, ensuring fan vote estimates are consistent with observed outcomes. Unlike ad-hoc approaches, we derive predictions from the show's stated mechanism.
+
+\textbf{2. Interpretable Parameters.} Every component has clear interpretation:
+\begin{itemize}
+\item $\alpha_i$: Celebrity recognition (pre-existing fame)
+\item $\beta_p$: Partner quality (teaching ability)
+\item $\delta$: Performance influence (how much technique matters)
+\item $\tau$: Vote concentration (voter heterogeneity)
+\end{itemize}
+
+\textbf{3. Validated Predictions.} 52\% elimination accuracy and 80\% bottom-2 hit rate significantly exceed random baselines (8\% and 17\% respectively), demonstrating genuine predictive power.
+
+\textbf{4. Actionable Insights.} We provide concrete recommendations with quantified benefits: 69.5\% controversy reduction while maintaining 91\% historical agreement.
+
+\textbf{5. Comprehensive Analysis.} All five research questions addressed with rigorous methodology including counterfactual analysis, sensitivity testing, and cross-validation.
+
+\textbf{6. Reproducible Results.} Analysis uses publicly available data and clearly documented methods, enabling replication and extension.
+
+\subsection{Weaknesses}
+
+\textbf{1. Unobserved Factors.} Cannot capture storylines, social media buzz, viral moments, or viewer demographics that influence voting.
+
+\textbf{2. Simplified Voting Assumptions.} Assumes homogeneous, sincere voting; reality involves dedicated fans casting multiple votes and potential strategic behavior.
+
+\textbf{3. External Data Limitations.} Google Trends captures curiosity, not necessarily voting intent. Controversial contestants may generate searches from critics.
+
+\textbf{4. Computational Constraints.} Full Bayesian inference infeasible; bootstrap provides approximate uncertainty quantification.
+
+\textbf{5. Causality Limitations.} Correlations identified (e.g., age effects) may not be causal due to confounding.
+
+\textbf{6. Historical Focus.} Model trained on historical data may not predict future seasons if voting patterns change.
+
+\subsection{Future Directions}
+
+Future work could: (1) incorporate social media data for real-time popularity signals; (2) use hierarchical models for season-specific effects; (3) develop dynamic Bayesian networks for explicit momentum modeling; (4) partner with producers for ground-truth validation; (5) deploy for live elimination forecasting.

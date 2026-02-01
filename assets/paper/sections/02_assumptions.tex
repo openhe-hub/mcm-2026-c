@@ -1,0 +1,37 @@
+\section{Assumptions and Justifications}
+
+Our modeling framework rests on several assumptions, following best practices in Bayesian inference \cite{gelman2013bayesian} and discrete choice modeling \cite{train2009discrete}. We organize these into core assumptions (essential for validity) and simplifying assumptions (tractability-motivated).
+
+\subsection{Core Assumptions}
+
+\textbf{A1: Rational Elimination.} The contestant with lowest combined score $C_{i,s,t}$ is eliminated each week, subject to noise:
+\begin{equation}
+e_{s,t} = \arg\min_{i \in \mathcal{A}_{s,t}} \{C_{i,s,t} + \epsilon_i\}, \quad \epsilon_i \sim \text{Logistic}(0, 1/\kappa)
+\end{equation}
+\textit{Justification}: The show publicly commits to eliminating the lowest-scoring contestant. The noise term captures unobserved factors (last-minute voting surges, producer discretion). \textit{Impact}: Enables likelihood-based estimation.
+
+\textbf{A2: Smooth Popularity Trajectories.} Fan support evolves smoothly over time:
+\begin{equation}
+g_{i,s,t} = g_{i,s,t-1} + \mu_i + \eta_{i,s,t}, \quad \eta_{i,s,t} \sim \mathcal{N}(0, \sigma_g^2)
+\end{equation}
+\textit{Justification}: Fan bases build through repeated exposure. Empirically, Google Trends data shows autocorrelation of 0.7--0.9. \textit{Impact}: Allows regularization, preventing overfitting.
+
+\textbf{A3: Performance-Popularity Linkage.} Judge scores influence fan votes: $\partial u_{i,s,t}/\partial J_{i,s,t} = \delta/\sigma_{s,t} > 0$. \textit{Justification}: Viewers watch performances before voting; strong performances should increase support. \textit{Impact}: Coefficient $\delta$ quantifies how much technique matters for fan voting.
+
+\textbf{A4: External Validity.} Google Trends correlates with fan engagement \cite{choi2012predicting}. \textit{Justification}: Search behavior reflects interest. \textit{Limitation}: Captures curiosity, not necessarily voting intent. \textit{Impact}: Improves estimation when available.
+
+\subsection{Simplifying Assumptions}
+
+\textbf{S1: Homogeneous Voting.} All fan votes weighted equally: $p_{i,s,t} = V_{i,s,t}/\sum_j V_{j,s,t}$. \textit{Limitation}: Ignores demographics and multiple voting. \textit{Mitigation}: Focus on relative shares that determine elimination.
+
+\textbf{S2: Sincere Voting.} Fans vote for favorites, not strategically. \textit{Limitation}: Some strategic behavior exists. \textit{Mitigation}: Model captures aggregate behavior dominated by sincere voting.
+
+\textbf{S3: Conditional Independence.} Each week's elimination independent given scores:
+\begin{equation}
+\Pr(e_{s,1}, \ldots, e_{s,T} | \{C_i\}, \{u_i\}) = \prod_{t=1}^{T} \Pr(e_{s,t} | \{C_i\}, \{u_i\})
+\end{equation}
+\textit{Limitation}: Momentum effects exist. \textit{Mitigation}: Smooth trajectory terms capture persistence.
+
+\subsection{Notation Summary}
+
+Key notation: $i$ = contestant, $s$ = season, $t$ = week, $J_{i,s,t}$ = judge score, $z_{i,s,t}$ = standardized score, $p_{i,s,t}$ = fan vote share (unobserved), $u_{i,s,t}$ = latent support, $C_{i,s,t}$ = combined score, $\mathcal{A}_{s,t}$ = active contestants, $e_{s,t}$ = eliminated contestant, $\alpha_i$ = celebrity effect, $\beta_p$ = partner effect, $\delta$ = performance coefficient, $\tau$ = temperature, $\kappa$ = determinism, $\lambda$ = smoothness penalty.
